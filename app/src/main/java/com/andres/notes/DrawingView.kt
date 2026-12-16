@@ -35,10 +35,18 @@ class DrawingView @JvmOverloads constructor(
             applyToolDefaults()
         }
 
+    // Estabilizador continuo (0f = desactivado, 0.35f = bajo, 0.65f = medio, 0.85f = alto)
+    var stabilizerStrength: Float = 0.55f
+        set(value) {
+            field = value.coerceIn(0f, 0.92f)
+        }
+
     var onStrokesChanged: (() -> Unit)? = null
 
     private val strokes = mutableListOf<StrokeData>()
     private var activePoints = mutableListOf<DrawPoint>()
+    private var stabilizedX: Float = 0f
+    private var stabilizedY: Float = 0f
     private var activePaint = createPaint(currentTool, currentColor, getEffectiveWidth())
 
     init {
@@ -159,27 +167,59 @@ class DrawingView @JvmOverloads constructor(
         }
     }
 
+    private fun applyStabilizer(rawX: Float, rawY: Float): DrawPoint {
+        if (currentTool == DrawingTool.ERASER || stabilizerStrength <= 0f) {
+            stabilizedX = rawX
+            stabilizedY = rawY
+            return DrawPoint(rawX, rawY)
+        }
+        // Factor de seguimiento: menor fuerza => mayor suavizado continuo
+        val followFactor = (1f - stabilizerStrength).coerceIn(0.08f, 1f)
+        stabilizedX += (rawX - stabilizedX) * followFactor
+        stabilizedY += (rawY - stabilizedY) * followFactor
+        return DrawPoint(stabilizedX, stabilizedY)
+    }
+
     override fun onTouchEvent(event: MotionEvent): Boolean {
-        val x = event.x
-        val y = event.y
+        val rawX = event.x
+        val rawY = event.y
 
         when (event.action) {
             MotionEvent.ACTION_DOWN -> {
                 parent?.requestDisallowInterceptTouchEvent(true)
-                activePoints = mutableListOf(DrawPoint(x, y))
+                stabilizedX = rawX
+                stabilizedY = rawY
+                activePoints = mutableListOf(DrawPoint(rawX, rawY))
                 invalidate()
                 return true
             }
             MotionEvent.ACTION_MOVE -> {
-                val last = activePoints.lastOrNull()
-                if (last == null || hypot(x - last.x, y - last.y) >= 2f) {
-                    activePoints.add(DrawPoint(x, y))
-                    invalidate()
+                // Procesa puntos históricos si el sistema los agrupa para un trazo más fluido
+                val historySize = event.historySize
+                var added = false
+                for (h in 0 until historySize) {
+                    val pt = applyStabilizer(event.getHistoricalX(h), event.getHistoricalY(h))
+                    val last = activePoints.lastOrNull()
+                    if (last == null || hypot(pt.x - last.x, pt.y - last.y) >= 1.5f) {
+                        activePoints.add(pt)
+                        added = true
+                    }
                 }
+                val pt = applyStabilizer(rawX, rawY)
+                val last = activePoints.lastOrNull()
+                if (last == null || hypot(pt.x - last.x, pt.y - last.y) >= 1.5f) {
+                    activePoints.add(pt)
+                    added = true
+                }
+                if (added) invalidate()
                 return true
             }
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                 if (activePoints.isNotEmpty()) {
+                    val endPt = applyStabilizer(rawX, rawY)
+                    if (currentTool != DrawingTool.ERASER) {
+                        activePoints.add(endPt)
+                    }
                     if (currentTool == DrawingTool.ERASER) {
                         eraseIntersectingStrokes(activePoints)
                     } else {
