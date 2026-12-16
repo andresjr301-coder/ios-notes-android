@@ -73,7 +73,7 @@
             android:visibility="gone" />
     </FrameLayout>
 
-    <!-- Panel de grosores y colores (visible al tocar opciones) -->
+    <!-- Panel de grosores, estabilizador y colores -->
     <LinearLayout
         android:id="@+id/optionsPanel"
         android:layout_width="match_parent"
@@ -124,6 +124,58 @@
                 android:layout_weight="1"
                 android:text="Grueso"
                 android:textSize="12sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Estab.:"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/ios_text_primary"
+                android:layout_marginEnd="10dp" />
+
+            <Button
+                android:id="@+id/btnStabOff"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:text="Off"
+                android:textSize="11sp"
+                android:layout_marginEnd="4dp" />
+
+            <Button
+                android:id="@+id/btnStabLow"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:text="Bajo"
+                android:textSize="11sp"
+                android:layout_marginEnd="4dp" />
+
+            <Button
+                android:id="@+id/btnStabMed"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:text="Medio"
+                android:textSize="11sp"
+                android:layout_marginEnd="4dp" />
+
+            <Button
+                android:id="@+id/btnStabHigh"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:text="Alto"
+                android:textSize="11sp" />
         </LinearLayout>
 
         <HorizontalScrollView
