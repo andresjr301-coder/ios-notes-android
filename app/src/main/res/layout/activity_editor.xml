@@ -5,6 +5,7 @@
     android:orientation="vertical"
     android:background="@color/ios_card">
 
+    <!-- Barra superior estilo iOS -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="52dp"
@@ -27,6 +28,16 @@
             android:layout_weight="1" />
 
         <TextView
+            android:id="@+id/btnToggleMode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Dibujar"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="@color/ios_yellow"
+            android:padding="8dp" />
+
+        <TextView
             android:id="@+id/btnDone"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -37,15 +48,160 @@
             android:padding="8dp" />
     </LinearLayout>
 
-    <EditText
-        android:id="@+id/etNoteContent"
+    <!-- Área de texto + lienzo superpuesto -->
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@null"
-        android:gravity="top|start"
-        android:padding="20dp"
-        android:textSize="17sp"
-        android:textColor="@color/ios_text_primary"
-        android:hint="Escribe aquí..."
-        android:inputType="textMultiLine|textCapSentences" />
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <EditText
+            android:id="@+id/etNoteContent"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@null"
+            android:gravity="top|start"
+            android:padding="20dp"
+            android:textSize="17sp"
+            android:textColor="@color/ios_text_primary"
+            android:hint="Escribe aquí..."
+            android:inputType="textMultiLine|textCapSentences" />
+
+        <com.andres.notes.DrawingView
+            android:id="@+id/drawingView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <!-- Panel de grosores y colores (visible al tocar opciones) -->
+    <LinearLayout
+        android:id="@+id/optionsPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#F2F2F7"
+        android:padding="10dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Grosor:"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/ios_text_primary"
+                android:layout_marginEnd="10dp" />
+
+            <Button
+                android:id="@+id/btnSizeThin"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:text="Fino"
+                android:textSize="12sp"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/btnSizeMed"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:text="Medio"
+                android:textSize="12sp"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/btnSizeThick"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:text="Grueso"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/colorPaletteRow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical" />
+        </HorizontalScrollView>
+    </LinearLayout>
+
+    <!-- Barra inferior de herramientas de dibujo -->
+    <LinearLayout
+        android:id="@+id/drawingToolbar"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:orientation="horizontal"
+        android:background="#F9F9F9"
+        android:gravity="center"
+        android:paddingHorizontal="6dp"
+        android:elevation="4dp"
+        android:visibility="gone">
+
+        <Button
+            android:id="@+id/btnToolPen"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:text="Pluma"
+            android:textSize="11sp"
+            android:layout_marginEnd="3dp" />
+
+        <Button
+            android:id="@+id/btnToolMarker"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:text="Rotul."
+            android:textSize="11sp"
+            android:layout_marginEnd="3dp" />
+
+        <Button
+            android:id="@+id/btnToolHighlighter"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:text="Resalt."
+            android:textSize="11sp"
+            android:layout_marginEnd="3dp" />
+
+        <Button
+            android:id="@+id/btnToolEraser"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:text="Borrar"
+            android:textSize="11sp"
+            android:layout_marginEnd="3dp" />
+
+        <Button
+            android:id="@+id/btnColorOptions"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:text="Color"
+            android:textSize="11sp"
+            android:layout_marginEnd="3dp" />
+
+        <Button
+            android:id="@+id/btnUndo"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="↩"
+            android:textSize="14sp" />
+    </LinearLayout>
 </LinearLayout>
