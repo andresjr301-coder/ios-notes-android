@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.IOSNotes" parent="Theme.Material3.Light.NoActionBar">
+        <item name="android:windowBackground">@color/ios_bg</item>
+        <item name="android:statusBarColor">@color/ios_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="colorPrimary">@color/ios_yellow</item>
+    </style>
+</resources>
