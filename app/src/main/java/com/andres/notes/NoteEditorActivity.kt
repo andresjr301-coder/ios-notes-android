@@ -99,6 +99,19 @@ class NoteEditorActivity : AppCompatActivity() {
             drawingView.sizeMultiplier = 1.8f
         }
 
+        findViewById<Button>(R.id.btnStabOff).setOnClickListener {
+            drawingView.stabilizerStrength = 0f
+        }
+        findViewById<Button>(R.id.btnStabLow).setOnClickListener {
+            drawingView.stabilizerStrength = 0.35f
+        }
+        findViewById<Button>(R.id.btnStabMed).setOnClickListener {
+            drawingView.stabilizerStrength = 0.60f
+        }
+        findViewById<Button>(R.id.btnStabHigh).setOnClickListener {
+            drawingView.stabilizerStrength = 0.82f
+        }
+
         setupColorPalette()
 
         btnBack.setOnClickListener {
@@ -162,7 +175,6 @@ class NoteEditorActivity : AppCompatActivity() {
             row.addView(swatch)
         }
 
-        // Botón "+" para elegir cualquier color por espectro RGB o código HEX
         val btnCustom = Button(this).apply {
             text = "+ RGB/HEX"
             textSize = 11f
